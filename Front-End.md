@@ -36,9 +36,24 @@ Those commands must be launched in surveysystem/front. They require npm.
 **If you want to launch the surveysystem as a whole(backend+frontend)**, you have to launch the executable ./testrun, in surveysystem/backend/> This is currently the command that allows to have a fully working production version of the system. You have to launch it again everytime you make a change in the code. 
 
 ## Demo
-To see how the front end works 
+If you want to see what the front end looks like, you can quickly deploy a local-working version of it. However, don't look at the code, because it heavily changed since then. Here are the steps to make it work :
+* git clone https://github.com/gardners/surveysystem.git
+* cd surveysytem/mocked_back
+* npm run start
+* in a new console/tab, cd surveysystem/front
+* npm run
+* in your browser, go to http://localhost/survey/10 (in fact, you can put any number or string after survey/)
 
-prerequis(npm...)
+Few points to know : 
+* always answer (even partially) a question. If you don't do it, the survey will "crash". 
+* the mocked back end will select 5 random questions from the 14 available, and send them to the front. After that, it will send a stop message, finishing the survey. To launch the survey again, type 'rs' (reset) in the console of mocked_back, then refresh the browser page.
+
+# Code logic 
+
+## File organisation
+the source code is found in surveysystem/front/, by following these rules : 
+* since it is a React project, Components (kind of 'classes') are used. They are located in the /components folder. There is a component for 
+
 api calls
    axios
    urls
@@ -46,7 +61,9 @@ api calls
 custom question types
 logging
 code logic
-how to create a survey
+json of question
+   how to create a survey
+   how serialisation to csv works
 
 
 
