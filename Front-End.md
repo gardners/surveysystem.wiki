@@ -58,6 +58,20 @@ the source code is found in surveysystem/front/src/, by following these rules :
 * the customQuestions/ folder contains the custom questions developed for the needs of the project. For the moment, only the goelocationQuestion is working.
 
 ## Code workflow
+
+### Logic of the survey
+* If you want to complete the survey #id, you have to go to http://localhost/survey/<id>.
+* It will create a new instance of the survey, identified by a session ID in the back end. 
+* This session ID is used to identify a user, and the instance (with the already asked questions, user's answers, etc.) of the survey. It is used by the front end at every API call.
+* When the session ID is known, the front end asks the first question to display
+* The server answers him, and the front displays it to the user.
+* The front end waits until the user answers the questions, and then sends the answer to the server. 
+* The front end waits while the server is processing the answers and displays the next question sent by the server
+* The loop repeats.
+
+The idea of this project is to make the system and the user interface as simple and easy to understand as possible.
+In the UI, only one question is displayed per page, it is what allows the survey to be simple. But of course, many questions can be displayed in the same page. 
+
 ### init()
 The first function to be called when the survey is loaded is **init()**. It does the following : 
 * diplays a loading spinner, until the following actions are not finished
@@ -81,7 +95,7 @@ This array is used by the setNextQuestionOfSurvey(), it access to the desired in
 **Note :**  processNextQuestionReceived() and setNextQuestionOfSurvey() want an array of questions as parameter. When multiple questions are provided, they will be displayed at the same time, in the same page. 
 
 ### goBackToPreviousStep()
-todo
+
 
 ## Surveyjs API
 how a new page is created ?
@@ -101,6 +115,8 @@ json of question
    how to create a survey
    question types
    how serialisation to csv works
+localstorage
+
 
 
 
