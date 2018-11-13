@@ -128,25 +128,34 @@ A user has the possibility to stop the survey halfway, and then resume it later.
 Most of the features available in the front application use the API of surveyjs. The documentation of Surveyjs is huge, so here are some links to centralize all the information : 
 
 * [Library Overview](https://surveyjs.io/Documentation/Library/?id=LibraryOverview) : a quick overview of surveyjs, with basic examples of what the library can do. Its a good place to start
-* [API documentation](https://surveyjs.io/Documentation/Library/?id=surveymodel) : a in-depth documentation the available API calls
-* [GitHub issue page](https://github.com/surveyjs/surveyjs/issues) : A lot of information can be found in the issues, on GitHub. The developers are extremely reactive and helpful, if you struggle on something, you can create a new issue with a relevant description and example. 
+* [API documentation](https://surveyjs.io/Documentation/Library/?id=surveymodel) : a in-depth documentation of the available API calls
+* [GitHub issue page](https://github.com/surveyjs/surveyjs/issues) : a lot of information can be found in the issues, on GitHub. The developers are extremely reactive and helpful, if you struggle on something, you can create a new issue with a relevant description and example. 
 
-api calls
+## API calls
+The front end is only displaying the information that the back end is sending to it. The data is sent between back and front through API calls, in HTTP requests. For the moment, only GET requests are used, even to send data to the server. In the future, it will be changed into more adequate HTTP requests.
+
+### Available API calls :
+* **/surveyapi/newsession?surveyid=<id>** : asks the server to create a new instance of a survey (identified by its id). The server returns a session ID if the survey exists.
+* **/surveyapi/nextquestion?sessionid=<id>** : asks the server the next question to display. The server sends a JSON, containing an array (called questions) that contains the next questions to display. Here is an example of what can be received : 
+
+`{"next_questions": [{"id": "question1", "name": "question1", "title": "What is the answer to question 1?", "title_text": "What is the answer to question 1?", "type": "text"}]}`
+
+* **/surveyapi/updateanswer?sessionid=<id>&answer=<answer>** : it adds or updates (if an answer already exists)
+the <answer> for the session identified by <sessionid>. This call is fired when the user submits an answer. The answer must be formatted in CSV. The CSV formatting is covered later in this wiki. The server answers with the next questions to display, in the same way as /nextquestion. It allows to not make an additional HTTP request to ask the next question to display.
+
+* **/surveyapi/delanswer?sessionid=<id>&questionid=<questionid>** : it allows to delete a question from the server. This call is fired when the user presses the next button to modify a previous answer. Even if it changes nothing in the behaviour of the front end app, this call must be made to acknowledge the back end that the user went back in the survey.
+
+### Implementation of these API calls
    axios
-   urls
-   how it works
-urls 
+async await
 
 
 logging
-code logic
 json of question
    custom properties : the ID, you must everytime add the ID
    how to create a survey
    question types
    how serialisation to csv works
 
-
-
-
+properties used to manage the workflow of the front application
 
