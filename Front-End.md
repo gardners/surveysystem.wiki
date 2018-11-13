@@ -150,8 +150,18 @@ To implement these API calls, the library [axios](https://github.com/axios/axios
 
 To improve code readability, all AJAX requests are made with Premises, await and async. If you are not familiar with these concepts, here is some tutorials : https://javascript.info/promise-basics and https://javascript.info/async-await
 
+## Logs
+While testing in dev environment, you can open the console of your browser and see the logs. All the important steps are logged. 
+In addition, you can install [React Dev Tool](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi) which allows you to debug Components state.
 
-logging
+
+# How the survey is represented ? How to create a new one ?
+
+## Data structure
+A survey is represented in JSON, as a list of questions. Here is an example of a survey : 
+
+
+
 json of question
    custom properties : the ID, you must everytime add the ID
    how to create a survey
@@ -159,4 +169,4 @@ json of question
    how serialisation to csv works
 
 properties used to manage the workflow of the front application
-
+custom widgets
