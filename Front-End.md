@@ -118,10 +118,16 @@ This is what the function goBackToPreviousStep() does, and is called when the pr
 The variable tmpSurvey is often used in the code. It is a local variable, and is used to make all the needed changes on the survey variable. The survey variable is a part of the Component state, so you can only modify it outside a this.setState() function. For practical reasons, at the beginning of a function working with the survey variable, the tmpSurvey is created. The function works with tmpSurvey all the time, and at the end, with a single setState(), survey takes the value of tmpSurvey.
 
 ### Local storage
-TODO
+A user has the possibility to stop the survey halfway, and then resume it later. It is possible thanks to localStorage : 
+* At the beginning of a new survey, the application checks if there is an existing session ID for the asked survey ID. 
+* If yes, the previous state is recovered and displayed to the user. The user will start the survey at the same step he interrupted it. 
+* Each time the user presses the next button, the localstorage is updated.
+* When the user presses the complete button, the localstorage is deleted. 
 
 ## Surveyjs API
-how a new page is created ?
+Most of the features available in the front application use the API of surveyjs. The documentation of Surveyjs is huge, so here are some links to centralize all the information : 
+
+* [Library Overview : ](https://surveyjs.io/Documentation/Library/?id=LibraryOverview) : a quick overview of surveyjs, with basic examples of what the library can do. 
 
 api calls
    axios
@@ -137,8 +143,6 @@ json of question
    how to create a survey
    question types
    how serialisation to csv works
-
-localstorage
 
 
 
