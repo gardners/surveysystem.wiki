@@ -111,8 +111,14 @@ This array is used by the setNextQuestionOfSurvey(), it access to the desired in
 **Note :**  processNextQuestionReceived() and setNextQuestionOfSurvey() want an array of questions as parameter. When multiple questions are provided, they will be displayed at the same time, in the same page. 
 
 ### goBackToPreviousStep()
-When the user goes back in the survey by pressing the 'Previous' button, the page that the user left must be destroyed. This page, and the questions TODO
+When the user goes back in the survey by pressing the 'Previous' button, the page that the user left must be destroyed. This page, and the questions inside are not relevant anymore since the question order will (probably) change after the user changes his answer from the previous question.
+This is what the function goBackToPreviousStep() does, and is called when the previous button is pressed. 
 
+### Variable tmpSurvey
+The variable tmpSurvey is often used in the code. It is a local variable, and is used to make all the needed changes on the survey variable. The survey variable is a part of the Component state, so you can only modify it outside a this.setState() function. For practical reasons, at the beginning of a function working with the survey variable, the tmpSurvey is created. The function works with tmpSurvey all the time, and at the end, with a single setState(), survey takes the value of tmpSurvey.
+
+### Local storage
+TODO
 
 ## Surveyjs API
 how a new page is created ?
@@ -123,7 +129,6 @@ api calls
    how it works
 urls 
 
-tricks with oncomplete button
 
 logging
 code logic
@@ -134,7 +139,6 @@ json of question
    how serialisation to csv works
 
 localstorage
-tmpsurvey
 
 
 
