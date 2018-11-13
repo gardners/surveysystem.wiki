@@ -72,6 +72,22 @@ the source code is found in surveysystem/front/src/, by following these rules :
 The idea of this project is to make the system and the user interface as simple and easy to understand as possible.
 In the UI, only one question is displayed per page, it is what allows the survey to be simple. But of course, many questions can be displayed in the same page. 
 
+### Questions and Pages
+Those are 2 notions used by surveyjs. 
+* A questions, is, as its name suggests, the question that is displayed to the user. It contains a title, an ID, an input text, or a button, etc. For more info about this object, go [here](https://surveyjs.io/Documentation/Library/?id=question).
+* A page is a container that holds as many questions as wanted. A page has 2 buttons : Previous and Next. When the user is at the first page of the survey, the Previous button isn't showed. When the user arrives at the last page, the Next button is replaced by the 'Complete' button. More info about a Page are available [here](https://surveyjs.io/Documentation/Library/?id=pagemodel)
+
+### The 'trick' with the Complete button
+As mentioned before, the Complete buttons appears at the last page of the survey. By clicking on it, the survey ends. The problem is that the current page showed to the user is always the last (since the next question is generated only when the user submits the answer to the current answer). 
+
+So, it means that with the default behaviour of surveyjs, a user can never go further than the first question. 
+To fix that, this is what is done :
+* The Continue button is always displayed to the user. 
+* But its text is changed from 'Complete' to 'Next'
+* Also, until the server says otherwise (it says it when there are no more questions to display), pressing on the Complete button doesn't complete the survey (the functionality is disabled)
+* Instead, a function (called onNextButtonPressed) overrides the default behaviour, by sending to the server the answer from the current question, and waiting for the next question to display.
+* This behaviour is stopped when the server send an empty list of questions. In this case, the user can complete the survey.
+
 ### init()
 The first function to be called when the survey is loaded is **init()**. It does the following : 
 * diplays a loading spinner, until the following actions are not finished
@@ -95,6 +111,7 @@ This array is used by the setNextQuestionOfSurvey(), it access to the desired in
 **Note :**  processNextQuestionReceived() and setNextQuestionOfSurvey() want an array of questions as parameter. When multiple questions are provided, they will be displayed at the same time, in the same page. 
 
 ### goBackToPreviousStep()
+When the user goes back in the survey by pressing the 'Previous' button, the page that the user left must be destroyed. This page, and the questions TODO
 
 
 ## Surveyjs API
@@ -111,11 +128,13 @@ tricks with oncomplete button
 logging
 code logic
 json of question
-   custom properties
+   custom properties : the ID, you must everytime add the ID
    how to create a survey
    question types
    how serialisation to csv works
+
 localstorage
+tmpsurvey
 
 
 
