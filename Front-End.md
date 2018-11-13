@@ -127,7 +127,9 @@ A user has the possibility to stop the survey halfway, and then resume it later.
 ## Surveyjs API
 Most of the features available in the front application use the API of surveyjs. The documentation of Surveyjs is huge, so here are some links to centralize all the information : 
 
-* [Library Overview : ](https://surveyjs.io/Documentation/Library/?id=LibraryOverview) : a quick overview of surveyjs, with basic examples of what the library can do. 
+* [Library Overview](https://surveyjs.io/Documentation/Library/?id=LibraryOverview) : a quick overview of surveyjs, with basic examples of what the library can do. Its a good place to start
+* [API documentation](https://surveyjs.io/Documentation/Library/?id=surveymodel) : a in-depth documentation the available API calls
+* [GitHub issue page](https://github.com/surveyjs/surveyjs/issues) : A lot of information can be found in the issues, on GitHub. The developers are extremely reactive and helpful, if you struggle on something, you can create a new issue with a relevant description and example. 
 
 api calls
    axios
