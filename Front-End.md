@@ -157,13 +157,79 @@ In addition, you can install [React Dev Tool](https://chrome.google.com/webstore
 
 # How the survey is represented ? How to create a new one ?
 
-## Data structure
+## Survey data structure
 A survey is represented in JSON, as a list of questions. Here is an example of a survey : 
 
+`{
+  "questions": [
+    {
+      "id" : 14,
+      "name": "name",
+      "type": "geolocation",
+      "title": "Please give us your geolocation :",
+      "placeHolder": "Type your geolocation..."
+    }, 
+    {
+      "id" : 0,
+      "name": "name",
+      "type": "text",
+      "title": "Please enter your name:",
+      "placeHolder": "Vlad"
+    }, {
+      "id" : 1,
+      "name": "birthdate",
+      "type": "text",
+      "inputType": "date",
+      "title": "Your birthdate:"
+    }, {
+      "id" : 2,
+      "name": "color",
+      "type": "text",
+      "inputType": "color",
+      "title": "Your favorite color:"
+    }, {
+      "id" : 3,
+      "name": "email",
+      "type": "text",
+      "inputType": "email",
+      "title": "Your e-mail:",
+      "placeHolder": "example@example.org",
+      "validators": [
+        {
+          "type": "email"
+        }
+      ]
+    }
+  ]
+}`
 
+## Question data structure
+A question, as a survey, is represented in JSON. The representation is defined by the developers of surveyjs developers. Here's an example, this is a question which asks for an email : 
+
+`
+{
+      "id" : 3,
+      "name": "email",
+      "type": "text",
+      "inputType": "email",
+      "title": "Your e-mail:",
+      "placeHolder": "example@example.org",
+      "validators": [
+        {
+          "type": "email"
+        }
+      ]
+}
+`
+
+The properties of the json are easy to understand : 
+* id : the id that identifies the question between the front and back. This property is special, because it is not natively supported by surveyjs. It will be discussed a bit later in the wiki. The id property is **mandatory** for each question. Without it, the whole system cannot work. 
+* name : it is the 'id' used by surveyjs. It must be unique, so a possible way is to have the same value for the id and the name. 
+* type : this one defines what will be the 'pattern' of the question : a text, a matrix,... All the available types can be found [here](https://surveyjs.io/Examples/Library/?id=questiontype-text&platform=jQuery&theme=default#). It is also possible to add custom question type, this will be discussed later in the wiki. 
+* inputType : the inputType property is specific to the 'text' type. You can ask for an email, a color, a date, etc. The complete list of available inputTypes can be found [here ](https://github.com/surveyjs/surveyjs/issues/141). 
 
 json of question
-   custom properties : the ID, you must everytime add the ID
+   custom properties : the ID, you must everytime add the ID. add, delete them
    how to create a survey
    question types
    how serialisation to csv works
