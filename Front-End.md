@@ -226,7 +226,17 @@ The properties of the json are easy to understand :
 * id : the id that identifies the question between the front and back. This property is special, because it is not natively supported by surveyjs. It will be discussed a bit later in the wiki. The id property is **mandatory** for each question. Without it, the whole system cannot work. 
 * name : it is the 'id' used by surveyjs. It must be unique, so a possible way is to have the same value for the id and the name. 
 * type : this one defines what will be the 'pattern' of the question : a text, a matrix,... All the available types can be found [here](https://surveyjs.io/Examples/Library/?id=questiontype-text&platform=jQuery&theme=default#). It is also possible to add custom question type, this will be discussed later in the wiki. 
-* inputType : the inputType property is specific to the 'text' type. You can ask for an email, a color, a date, etc. The complete list of available inputTypes can be found [here ](https://github.com/surveyjs/surveyjs/issues/141). 
+* inputType : the inputType property is specific to the 'text' type. You can ask for an email, a color, a date, etc. The complete list of available inputTypes can be found [here ](https://github.com/surveyjs/surveyjs/issues/141).
+* title : the text which will be displayed to the user. It is the question itself.
+* placeHolder : allows to pre-fill with a place holder a input text. This filed is not mandatory.
+* validators : surveyjs allows you to define what is a valid answer, in the question declaration, through validators. In this example, the validator will test that the answer has an email format. If not, a pop up will appear to the user, telling him that there is an error. Validators are not currently used in this project. Using them will allow to increase the number of features available for the system. For example, if you want to limit a number between two value, you should use validators. Click [here](https://surveyjs.io/Documentation/Library/#validation) for more info about validators. 
+
+Here is only a simple overview of what it is possible to do with surveyjs. Their JSON formatting is really rich.
+
+## Custom properties
+As said before, surveyjs allows a lot of customisation with the available properties in their JSON. However, if you want to add new properties, you have to declare them in the config.js file. Without it, the front end will crash. This behaviour will be corrected by this [issue](https://github.com/gardners/surveysystem/issues/4).
+
+Currently, the id property is a custom one, surveyjs use the 'name' property to identify a question. But to allow a working communication between the back and front, the property 'id' is needed. 
 
 json of question
    custom properties : the ID, you must everytime add the ID. add, delete them
