@@ -65,8 +65,8 @@ the source code is found in surveysystem/front/src/, by following these rules :
 * This session ID is used to identify a user, and the instance (with the already asked questions, user's answers, etc.) of the survey. It is used by the front end at every API call.
 * When the session ID is known, the front end asks the first question to display
 * The server answers him, and the front displays it to the user.
-* The front end waits until the user answers the questions, and then sends the answer to the server. 
-* The front end waits while the server is processing the answers and displays the next question sent by the server
+* The front end  retrieves the user's answer, and then sends the answer to the server. 
+* The back end processes the answers, and sends the next question to ask to the front, which displays it
 * The loop repeats.
 
 The idea of this project is to make the system and the user interface as simple and easy to understand as possible.
@@ -85,7 +85,7 @@ To fix that, this is what is done :
 * The Continue button is always displayed to the user. 
 * But its text is changed from 'Complete' to 'Next'
 * Also, until the server says otherwise (it says it when there are no more questions to display), pressing on the Complete button doesn't complete the survey (the functionality is disabled)
-* Instead, a function (called onNextButtonPressed) overrides the default behaviour, by sending to the server the answer from the current question, and waiting for the next question to display.
+* Instead, a function (called onNextButtonPressed) overrides the default behaviour, by sending to the server the answer from the current question, and  fetching from it the next question to display.
 * This behaviour is stopped when the server send an empty list of questions. In this case, the user can complete the survey.
 
 ### init()
@@ -114,8 +114,8 @@ This array is used by the setNextQuestionOfSurvey(), it access to the desired in
 When the user goes back in the survey by pressing the 'Previous' button, the page that the user left must be destroyed. This page, and the questions inside are not relevant anymore since the question order will (probably) change after the user changes his answer from the previous question.
 This is what the function goBackToPreviousStep() does, and is called when the previous button is pressed. 
 
-### Variable tmpSurvey
-The variable tmpSurvey is often used in the code. It is a local variable, and is used to make all the needed changes on the survey variable. The survey variable is a part of the Component state, so you can only modify it outside a this.setState() function. For practical reasons, at the beginning of a function working with the survey variable, the tmpSurvey is created. The function works with tmpSurvey all the time, and at the end, with a single setState(), survey takes the value of tmpSurvey.
+### tmpSurvey
+The variable tmpSurvey is often used in the code. It is a local variable (instantiated each time inside of a function), and is used to make all the needed changes on this.state.survey.  The this.state.survey variable is a part of the Component state, so you can only modify it in the this.setState() function. For practical reasons, at the beginning of a function working with the this.state.survey variable, the tmpSurvey is created. The function works with tmpSurvey all the time, and at the end, with a single setState(), this.state.survey takes the value of tmpSurvey.
 
 ### Local storage
 A user has the possibility to stop the survey halfway, and then resume it later. It is possible thanks to localStorage : 
@@ -203,6 +203,8 @@ A survey is represented in JSON, as a list of questions. Here is an example of a
   ]
 }`
 
+A complete example of a survey, with different question type, can be found [here](https://github.com/gardners/surveysystem/blob/master/mocked_back/testSurvey.json).
+
 ## Question data structure
 A question, as a survey, is represented in JSON. The representation is defined by the developers of surveyjs developers. Here's an example, this is a question which asks for an email : 
 
@@ -238,11 +240,25 @@ As said before, surveyjs allows a lot of customisation with the available proper
 
 Currently, the id property is a custom one, surveyjs use the 'name' property to identify a question. But to allow a working communication between the back and front, the property 'id' is needed. 
 
-json of question
-   custom properties : the ID, you must everytime add the ID. add, delete them
-   how to create a survey
-   question types
-   how serialisation to csv works
+**So, always put an id in the JSON definition of a question**
 
-properties used to manage the workflow of the front application
-custom widgets
+## Serialisation to CSV
+The particularity of the front end app is that it sends answers to the back end not in JSON, but CSV. For that, a serializer exists to do that. However, for the moment, it works only with basic answers. 
+
+The CSV contains values separated by colons (':'). The first value is the question ID, and the other ones are the possible answers. If the answer is text, the answer must be put in the 2nd value. If it is a number, it must be put in the 3rd value. And etc. A more detailed description about how it works can be found in the comment above serializeToCSV() function. 
+
+The serialization itslef is not difficult, it is how to determine the type of the answer that is most 'tricky'. Currently, this part is incomplete, and works with only number and text types.
+
+## Custom questions
+It is possible to create a new type of question, not natively supported by surveyjs. 
+An example already exists, it is the geolocation question, found in front/customQuestions/ folder. If you want to create your own question(called widget in surveyjs), [here](https://next.plnkr.co/edit/HdnYE5?p=preview&preview) is a good template with which to start. 
+
+Also, surveyjs implements other popular question types, implemented by other members of GitHub. In the current version of FlexibleSurvey, it is not supported. If you want to use them, [here](https://github.com/surveyjs/widgets) is a good place to start.
+
+## How to create a new survey ?
+To create a new survey, you need a JSON file to define it. 
+The root element of this JSON is 'questions', which is an array of questions. [Here](https://github.com/gardners/surveysystem/blob/master/mocked_back/testSurvey.json) is an example of how it looks. 
+
+To create this JSON, you have 2 ways : 
+* Write it yourself from scratch, thanks to the examples and documentation.
+* Use [Survey Builder](https://surveyjs.io/Survey/Builder/). It is a tool provided by SurveyJS team, that allows you to create and customise your survey with a Graphic Interface. When all the questions are done, you can copy them from the JSON window, and paste then in your own JSON file. :warning: You have to copy only the question objects, not the whole JSON, which also contains the pages and other stuff.
