@@ -160,7 +160,8 @@ In addition, you can install [React Dev Tool](https://chrome.google.com/webstore
 ## Survey data structure
 A survey is represented in JSON, as a list of questions. Here is an example of a survey : 
 
-`{
+```json
+{
   "questions": [
     {
       "id" : 14,
@@ -201,14 +202,15 @@ A survey is represented in JSON, as a list of questions. Here is an example of a
       ]
     }
   ]
-}`
+}
+```
 
 A complete example of a survey, with different question type, can be found [here](https://github.com/gardners/surveysystem/blob/master/mocked_back/testSurvey.json).
 
 ## Question data structure
 A question, as a survey, is represented in JSON. The representation is defined by the developers of surveyjs developers. Here's an example, this is a question which asks for an email : 
 
-`
+```json
 {
       "id" : 3,
       "name": "email",
@@ -222,7 +224,7 @@ A question, as a survey, is represented in JSON. The representation is defined b
         }
       ]
 }
-`
+```
 
 The properties of the json are easy to understand : 
 * id : the id that identifies the question between the front and back. This property is special, because it is not natively supported by surveyjs. It will be discussed a bit later in the wiki. The id property is **mandatory** for each question. Without it, the whole system cannot work. 
